@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สไลด์เฉลยใบงาน: วัฒนธรรมไทยและประเทศเพื่อนบ้าน ม.1 (GitHub Pages Version)</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & VARIABLES
+       ========================================================================== */
+    :root {
+      /* Palette */
+      --color-navy-dark: #0f1c2d;
+      --color-navy-medium: #1b3a5c;
+      --color-navy-light: #2b547e;
+      --color-gold-deep: #d9822b;
+      --color-gold-bright: #f0a202;
+      --color-gold-light: #fbe0a1;
+      --color-red-brick: #b0413e;
+      --color-red-dark: #7a2220;
+      --color-cream-bg: #faf3e6;
+      --color-cream-card: #ffffff;
+      --color-text-dark: #1f2937;
+      --color-text-light: #ffffff;
+      --color-text-muted: #6b7280;
+      --color-success: #10b981;
+      --color-success-bg: #e6f7f0;
+      --color-error: #ef4444;
+      --color-error-bg: #fee2e2;
+      
+      /* Shadows */
+      --shadow-soft: 0 10px 30px rgba(27, 58, 92, 0.05);
+      --shadow-medium: 0 15px 45px rgba(27, 58, 92, 0.08);
+      --shadow-glow: 0 0 25px rgba(240, 162, 2, 0.3);
+      
+      /* Transitions */
+      --transition-normal: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-fast: 0.2s ease;
+    }
+
+    /* ==========================================================================
+       2. BASE STYLES & RESET
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Outfit', sans-serif;
+      background-color: #0b111a;
+      color: var(--color-text-dark);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Container holding the presentation wrapper */
+    .presentation-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0b111a;
+    }
+
+    /* Target 16:9 Aspect Ratio on Desktop */
+    .slide-container {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 1920px;
+      height: 1080px;
+      background-color: var(--color-cream-bg);
+      transform-origin: center center;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       3. SLIDE LAYOUT & ANIMATIONS
+       ========================================================================== */
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 80px 100px 120px 100px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97) translateY(10px);
+      transition: opacity var(--transition-normal), 
+                  transform var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      z-index: 1;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+      z-index: 10;
+    }
+
+    /* Theme: Dark (For cover & section dividers) */
+    .slide.theme-dark {
+      background-color: var(--color-navy-dark);
+      color: var(--color-text-light);
+    }
+    
+    .slide.theme-dark-red {
+      background-color: var(--color-red-dark);
+      color: var(--color-text-light);
+    }
+
+    /* Background Ornaments (SVGs) */
+    .ornament-corner {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .ornament-top-left { top: 0; left: 0; }
+    .ornament-top-right { top: 0; right: 0; transform: rotate(90deg); }
+    .ornament-bottom-left { bottom: 0; left: 0; transform: rotate(-90deg); }
+    .ornament-bottom-right { bottom: 0; right: 0; transform: rotate(180deg); }
+
+    .slide.theme-dark .ornament-corner {
+      opacity: 0.25;
+      stroke: var(--color-gold-bright);
+    }
+    
+    .slide.theme-dark-red .ornament-corner {
+      opacity: 0.2;
+      stroke: var(--color-gold-bright);
+    }
+
+    /* Center layout for divider slides */
+    .slide.layout-center {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px;
+    }
+
+    /* ==========================================================================
+       4. TYPOGRAPHY & TEXT ELEMENTS
+       ========================================================================== */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Slide Titles */
+    .slide-title {
+      font-size: 54px;
+      margin-bottom: 40px;
+      color: var(--color-navy-medium);
+      position: relative;
+      padding-bottom: 15px;
+      border-bottom: 4px solid var(--color-gold-deep);
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .slide.theme-dark .slide-title,
+    .slide.theme-dark-red .slide-title {
+      color: var(--color-gold-bright);
+      border-bottom-color: var(--color-gold-bright);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .divider-tag {
+      font-size: 24px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--color-gold-bright);
+      margin-bottom: 20px;
+      background: rgba(240, 162, 2, 0.1);
+      padding: 8px 24px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    .slide.theme-dark-red .divider-tag {
+      color: var(--color-gold-light);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .divider-title {
+      font-size: 64px;
+      font-weight: 800;
+      margin-bottom: 30px;
+      line-height: 1.2;
+      max-width: 1400px;
+    }
+
+    .divider-subtitle {
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 900px;
+      line-height: 1.5;
+    }
+
+    /* Content Typography */
+    .question-box {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-navy-medium);
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .question-badge {
+      background-color: var(--color-navy-medium);
+      color: white;
+      padding: 4px 16px;
+      border-radius: 8px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================================================
+       5. COMPONENTS & WIDGETS
+       ========================================================================== */
+    
+    /* Reveal System */
+    .revealable {
+      transition: opacity var(--transition-normal), 
+                  transform var(--transition-normal), 
+                  filter var(--transition-normal);
+    }
+
+    .revealable.hidden {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(15px);
+      pointer-events: none;
+    }
+
+    /* Cover Slide Elements */
+    .cover-title {
+      font-size: 72px;
+      font-weight: 800;
+      color: var(--color-gold-bright);
+      margin-bottom: 25px;
+      line-height: 1.25;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      max-width: 1500px;
+    }
+    
+    .cover-subtitle {
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 50px;
+      background: linear-gradient(90deg, var(--color-red-brick), transparent);
+      padding: 10px 40px;
+      border-left: 6px solid var(--color-gold-bright);
+      display: inline-block;
+    }
+
+    .cover-meta {
+      font-size: 26px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 30px;
+      display: flex;
+      gap: 50px;
+    }
+
+    .cover-meta span strong {
+      color: var(--color-gold-bright);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--color-cream-card);
+      border-radius: var(--card-border-radius);
+      box-shadow: var(--shadow-soft);
+      padding: 40px;
+      border-left: 8px solid var(--color-gold-deep);
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .card.accent-red { border-left-color: var(--color-red-brick); }
+    .card.accent-navy { border-left-color: var(--color-navy-medium); }
+    .card.accent-success { border-left-color: var(--color-success); }
+
+    /* Definition Layout */
+    .definition-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex-grow: 1;
+      max-width: 1400px;
+      margin: 40px auto;
+    }
+
+    .definition-text {
+      font-size: 38px;
+      line-height: 1.6;
+      color: var(--color-text-dark);
+      font-weight: 500;
+      position: relative;
+      padding: 20px 40px;
+    }
+
+    .quote-icon {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      opacity: 0.08;
+      fill: var(--color-navy-medium);
+    }
+    .quote-left { top: -20px; left: -10px; }
+    .quote-right { bottom: -20px; right: -10px; transform: scaleX(-1); }
+
+    /* List Layout (2-3 items) */
+    .list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 20px;
+      flex-grow: 1;
+    }
+
+    .list-item-card {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: var(--color-cream-card);
+      padding: 30px 40px;
+      border-radius: var(--card-border-radius);
+      box-shadow: var(--shadow-soft);
+      border-left: 8px solid var(--color-navy-medium);
+    }
+    
+    .list-item-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--color-gold-deep);
+      background: rgba(217, 130, 43, 0.1);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .list-item-text {
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      line-height: 1.4;
+    }
+
+    /* Grid Layout for Worksheet 2 (Origins) */
+    .grid-origins {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 20px;
+      flex-grow: 1;
+    }
+
+    .origin-card {
+      background: var(--color-cream-card);
+      border-radius: var(--card-border-radius);
+      box-shadow: var(--shadow-soft);
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 6px solid var(--color-gold-deep);
+    }
+
+    .origin-card-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--color-navy-medium);
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .origin-card-title svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--color-gold-deep);
+    }
+
+    .origin-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .origin-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 25px;
+      border-radius: 10px;
+      border: 2px solid #e5e7eb;
+      background: #f9fafb;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    /* Correct active state when revealed */
+    .origin-option.correct {
+      border-color: var(--color-success);
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+      transform: scale(1.02);
+    }
+
+    .origin-option.correct .checkbox-circle {
+      background-color: var(--color-success);
+      border-color: var(--color-success);
+      color: white;
+    }
+    
+    .origin-option.correct .checkbox-circle::after {
+      content: "✓";
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* Fade others when revealed */
+    .origin-card.revealed .origin-option:not(.correct) {
+      opacity: 0.4;
+    }
+
+    .checkbox-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    /* Comparison Layout (Worksheet 3) */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 20px;
+      flex-grow: 1;
+    }
+
+    .comparison-card {
+      background: var(--color-cream-card);
+      border-radius: var(--card-border-radius);
+      box-shadow: var(--shadow-soft);
+      padding: 35px;
+      border-top: 8px solid var(--color-navy-medium);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .comparison-card.type-diff {
+      border-top-color: var(--color-red-brick);
+    }
+
+    .comp-header {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .comp-header svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .comparison-card.type-sim .comp-header {
+      color: var(--color-navy-medium);
+    }
+    .comparison-card.type-sim .comp-header svg {
+      fill: var(--color-navy-medium);
+    }
+
+    .comparison-card.type-diff .comp-header {
+      color: var(--color-red-brick);
+    }
+    .comparison-card.type-diff .comp-header svg {
+      fill: var(--color-red-brick);
+    }
+
+    .comp-body {
+      font-size: 26px;
+      line-height: 1.6;
+      color: var(--color-text-dark);
+      font-weight: 500;
+    }
+
+    /* Worksheet 4: Options display */
+    .options-banner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .option-banner-card {
+      background: var(--color-cream-card);
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border: 2px solid rgba(27, 58, 92, 0.05);
+    }
+
+    .option-letter-badge {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      background: var(--color-navy-medium);
+    }
+
+    .option-banner-card:nth-child(2) .option-letter-badge { background: var(--color-red-brick); }
+    .option-banner-card:nth-child(3) .option-letter-badge { background: var(--color-gold-deep); }
+    .option-banner-card:nth-child(4) .option-letter-badge { background: #3b82f6; }
+
+    .option-banner-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-text-dark);
+    }
+
+    /* Worksheet 4: Q&A Table Layout */
+    .matching-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+      flex-grow: 1;
+    }
+
+    .matching-item {
+      display: flex;
+      align-items: center;
+      background: var(--color-cream-card);
+      padding: 18px 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .matching-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-navy-medium);
+      background: rgba(27, 58, 92, 0.05);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .matching-text {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      flex-grow: 1;
+    }
+
+    .matching-badge-slot {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 320px;
+      justify-content: flex-end;
+    }
+
+    .matching-badge-placeholder {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      border: 2px dashed #d1d5db;
+      padding: 6px 20px;
+      border-radius: 8px;
+      text-align: center;
+      width: 100%;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .matching-badge-actual {
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      background-color: var(--color-success);
+      padding: 6px 20px;
+      border-radius: 8px;
+      text-align: center;
+      width: 100%;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Worksheet 5: Fill in the blank layout */
+    .fill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .fill-item {
+      background: var(--color-cream-card);
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .fill-text {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.7;
+      color: var(--color-text-dark);
+    }
+
+    /* Blank styling */
+    .blank {
+      display: inline-block;
+      min-width: 120px;
+      border-bottom: 3px solid var(--color-navy-medium);
+      text-align: center;
+      margin: 0 8px;
+      color: transparent;
+      padding-bottom: 2px;
+      font-weight: 800;
+      transition: all var(--transition-normal);
+    }
+
+    .blank.revealed {
+      color: var(--color-red-brick);
+      border-bottom-color: var(--color-red-brick);
+      background-color: rgba(176, 65, 62, 0.05);
+      padding: 0 12px;
+      border-radius: 4px;
+      animation: highlightWord 0.4s ease-out;
+    }
+
+    @keyframes highlightWord {
+      0% { background-color: rgba(240, 162, 2, 0.3); transform: scale(1.05); }
+      100% { background-color: rgba(176, 65, 62, 0.05); transform: scale(1); }
+    }
+
+    /* Worksheet 6: True/False Layout */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 15px;
+    }
+
+    .tf-item {
+      display: flex;
+      align-items: center;
+      background: var(--color-cream-card);
+      padding: 16px 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .tf-badge-slot {
+      width: 120px;
+      display: flex;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .tf-circle-placeholder {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 3px dashed #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+
+    .tf-circle-actual {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tf-circle-actual.correct-true {
+      background-color: var(--color-success);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .tf-circle-actual.correct-false {
+      background-color: var(--color-red-brick);
+      box-shadow: 0 4px 12px rgba(176, 65, 62, 0.25);
+    }
+
+    /* Note Slide (Slide 26) */
+    .note-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .note-card-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--color-red-dark);
+      margin-bottom: 15px;
+      border-bottom: 2px solid rgba(122, 34, 32, 0.15);
+      padding-bottom: 10px;
+    }
+
+    .note-card-body {
+      font-size: 24px;
+      line-height: 1.6;
+      color: var(--color-text-dark);
+    }
+
+    /* ==========================================================================
+       6. NAVIGATION & CONTROL OVERLAYS
+       ========================================================================== */
+    
+    /* Footer UI */
+    .footer-ui {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      padding: 0 100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .slide-counter-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      pointer-events: auto;
+    }
+
+    .slide.theme-dark ~ .footer-ui .slide-counter-wrapper,
+    .slide.theme-dark-red ~ .footer-ui .slide-counter-wrapper {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .slide-counter-current {
+      color: var(--color-navy-medium);
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    .slide.theme-dark.active ~ .footer-ui .slide-counter-current {
+      color: var(--color-gold-bright);
+    }
+    .slide.theme-dark-red.active ~ .footer-ui .slide-counter-current {
+      color: var(--color-gold-light);
+    }
+
+    /* On-Screen Buttons */
+    .controls-wrapper {
+      display: flex;
+      gap: 15px;
+      pointer-events: auto;
+    }
+
+    .btn-control {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .btn-nav-prev {
+      background-color: var(--color-cream-card);
+      color: var(--color-navy-medium);
+      border: 2px solid #e5e7eb;
+    }
+
+    .btn-nav-prev:hover {
+      background-color: #f3f4f6;
+      border-color: #d1d5db;
+    }
+
+    .btn-nav-next {
+      background-color: var(--color-navy-medium);
+      color: white;
+    }
+
+    .btn-nav-next:hover {
+      background-color: var(--color-navy-dark);
+      transform: translateX(3px);
+    }
+
+    .btn-reveal-action {
+      background-color: var(--color-gold-deep);
+      color: white;
+      box-shadow: 0 4px 15px rgba(217, 130, 43, 0.3);
+    }
+
+    .btn-reveal-action:hover {
+      background-color: #c77120;
+      box-shadow: 0 6px 20px rgba(217, 130, 43, 0.4);
+    }
+
+    /* Styled Disabled Button */
+    .btn-control:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Progress Bar (Thin, at the bottom) */
+    .progress-bar-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background-color: rgba(0, 0, 0, 0.05);
+      z-index: 100;
+    }
+    
+    .slide.theme-dark ~ .progress-bar-container,
+    .slide.theme-dark-red ~ .progress-bar-container {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--color-gold-deep), var(--color-gold-bright));
+      transition: width 0.3s ease;
+    }
+
+    /* Helper Key Prompts */
+    .key-hints {
+      position: absolute;
+      top: 25px;
+      right: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      display: flex;
+      gap: 15px;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .slide.theme-dark.active ~ .key-hints,
+    .slide.theme-dark-red.active ~ .key-hints {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .key-badge {
+      font-family: 'Outfit', sans-serif;
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0,0,0,0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .slide.theme-dark.active ~ .key-hints .key-badge,
+    .slide.theme-dark-red.active ~ .key-hints .key-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: var(--color-text-light);
+    }
+
+    /* ==========================================================================
+       8. MOBILE RESPONSIVE MEDIA QUERIES (FLUID LAYOUT OVERRIDES)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      /* Fluid fullscreen container instead of scale transform */
+      .slide-container {
+        width: 100% !important;
+        height: 100% !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none !important;
+        position: relative !important;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      body {
+        overflow: hidden;
+      }
+
+      .slide {
+        padding: 30px 20px 100px 20px;
+        overflow-y: auto;
+        transform: none !important; /* Disable scaling animation for performance */
+        display: none !important;
+      }
+
+      .slide.active {
+        display: flex !important;
+      }
+
+      /* Adjust Typography size for smaller screen legibility */
+      .slide-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+      }
+
+      .divider-title {
+        font-size: 36px;
+      }
+
+      .divider-subtitle {
+        font-size: 20px;
+      }
+
+      .cover-title {
+        font-size: 34px;
+      }
+
+      .cover-subtitle {
+        font-size: 22px;
+        padding: 6px 20px;
+        margin-bottom: 30px;
+      }
+
+      .cover-meta {
+        flex-direction: column;
+        gap: 12px;
+        font-size: 16px;
+        margin-top: 25px;
+        padding-top: 20px;
+      }
+
+      .question-box {
+        font-size: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .question-badge {
+        font-size: 16px;
+        padding: 2px 12px;
+      }
+
+      .definition-text {
+        font-size: 20px;
+        line-height: 1.5;
+        padding: 10px 15px;
+      }
+
+      .quote-icon {
+        width: 45px;
+        height: 45px;
+      }
+
+      .card {
+        padding: 20px;
+        border-left-width: 6px;
+      }
+
+      /* Stack items vertically on mobile screen */
+      .list-container {
+        gap: 15px;
+      }
+
+      .list-item-card {
+        padding: 15px 20px;
+        gap: 15px;
+        border-left-width: 6px;
+      }
+
+      .list-item-number {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+      }
+
+      .list-item-text {
+        font-size: 18px;
+      }
+
+      /* Worksheet 2: Stack grid cards on mobile */
+      .grid-origins {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        overflow-y: visible;
+      }
+
+      .origin-card {
+        padding: 20px;
+        border-top-width: 4px;
+      }
+
+      .origin-card-title {
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+
+      .origin-card-title svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .origin-options-grid {
+        gap: 10px;
+      }
+
+      .origin-option {
+        font-size: 16px;
+        padding: 10px 15px;
+      }
+
+      .checkbox-circle {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* Comparison Columns Stack */
+      .comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .comparison-card {
+        padding: 20px;
+        border-top-width: 6px;
+      }
+
+      .comp-header {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+
+      .comp-header svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .comp-body {
+        font-size: 18px;
+        line-height: 1.5;
+      }
+
+      /* Worksheet 4: Options list layout */
+      .options-banner {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .option-banner-card {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .option-letter-badge {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+        border-radius: 6px;
+      }
+
+      .option-banner-text {
+        font-size: 14px;
+      }
+
+      /* Matching stack */
+      .matching-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      .matching-text {
+        font-size: 17px;
+        line-height: 1.4;
+      }
+
+      .matching-badge-slot {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .matching-badge-placeholder,
+      .matching-badge-actual {
+        width: 100%;
+        height: 42px;
+        font-size: 16px;
+      }
+
+      /* Fill items */
+      .fill-item {
+        padding: 15px;
+        gap: 15px;
+      }
+
+      .fill-text {
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .blank {
+        min-width: 80px;
+        font-size: 17px;
+        border-bottom-width: 2px;
+      }
+
+      /* True/False Stack */
+      .tf-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      .tf-badge-slot {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .tf-circle-placeholder,
+      .tf-circle-actual {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        border-width: 2px;
+      }
+
+      /* Note Grid Stack */
+      .note-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .note-card-title {
+        font-size: 20px;
+      }
+
+      .note-card-body {
+        font-size: 17px;
+      }
+
+      /* Sticky Mobile Control Bar */
+      .footer-ui {
+        height: 75px;
+        padding: 0 15px;
+        background-color: var(--color-cream-card) !important;
+        border-top: 1px solid #e5e7eb;
+        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+        pointer-events: auto;
+      }
+
+      /* Force dark theme controls for dark slides on mobile too */
+      .slide.theme-dark ~ .footer-ui,
+      .slide.theme-dark-red ~ .footer-ui {
+        background-color: var(--color-navy-dark) !important;
+        border-top-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .slide-counter-wrapper {
+        font-size: 15px;
+      }
+
+      .slide-counter-current {
+        font-size: 22px;
+      }
+
+      .btn-control {
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        gap: 4px;
+      }
+
+      .btn-control svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .key-hints {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="presentation-wrapper">
+    <div class="slide-container">
+
+      <!-- Decorative Ornaments (for dark slides on Desktop) -->
+      <svg class="ornament-corner ornament-top-left" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M 0 0 L 100 0 C 80 10, 60 10, 50 30 C 40 50, 40 70, 0 100" />
+        <path d="M 0 0 L 0 100 C 10 80, 10 60, 30 50 C 50 40, 70 40, 100 0" opacity="0.5"/>
+        <circle cx="20" cy="20" r="4" fill="currentColor"/>
+      </svg>
+      <svg class="ornament-corner ornament-top-right" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M 0 0 L 100 0 C 80 10, 60 10, 50 30 C 40 50, 40 70, 0 100" />
+        <path d="M 0 0 L 0 100 C 10 80, 10 60, 30 50 C 50 40, 70 40, 100 0" opacity="0.5"/>
+        <circle cx="20" cy="20" r="4" fill="currentColor"/>
+      </svg>
+      <svg class="ornament-corner ornament-bottom-left" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M 0 0 L 100 0 C 80 10, 60 10, 50 30 C 40 50, 40 70, 0 100" />
+        <path d="M 0 0 L 0 100 C 10 80, 10 60, 30 50 C 50 40, 70 40, 100 0" opacity="0.5"/>
+        <circle cx="20" cy="20" r="4" fill="currentColor"/>
+      </svg>
+      <svg class="ornament-corner ornament-bottom-right" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M 0 0 L 100 0 C 80 10, 60 10, 50 30 C 40 50, 40 70, 0 100" />
+        <path d="M 0 0 L 0 100 C 10 80, 10 60, 30 50 C 50 40, 70 40, 100 0" opacity="0.5"/>
+        <circle cx="20" cy="20" r="4" fill="currentColor"/>
+      </svg>
+
+      <!-- ==========================================================================
+         SLIDES CONTENT
+         ========================================================================== -->
+
+      <!-- Slide 1: ปก -->
+      <div class="slide theme-dark layout-center active">
+        <div class="divider-tag">เฉลยประกอบการสอน</div>
+        <h1 class="cover-title">วัฒนธรรมไทยและวัฒนธรรมของประเทศ<br>ในภูมิภาคเอเชียตะวันออกเฉียงใต้</h1>
+        <div class="cover-subtitle">วิชาสังคมศึกษา ชั้นมัธยมศึกษาปีที่ 1</div>
+        <div class="cover-meta">
+          <span>มาตรฐานการเรียนรู้: <strong>ส 2.1 ม.1/3</strong></span>
+          <span>กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม</span>
+        </div>
+      </div>
+
+      <!-- Slide 2: คั่นหมวด 1 -->
+      <div class="slide theme-dark-red layout-center">
+        <div class="divider-tag">หมวดที่ 1</div>
+        <div class="divider-title">ใบงานที่ 1 — วัฒนธรรมคืออะไร</div>
+        <div class="divider-subtitle">เรียนรู้ความหมายและความสำคัญของวัฒนธรรมในสังคมมนุษย์</div>
+      </div>
+
+      <!-- Slide 3: ใบงานที่ 1 นิยามวัฒนธรรม -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 1 — นิยามวัฒนธรรม</div>
+        <div class="question-box">
+          <span class="question-badge">คำถาม</span>
+          <span>วัฒนธรรม หมายถึงอะไร?</span>
+        </div>
+        <div class="definition-container">
+          <div class="card accent-red">
+            <svg class="quote-icon quote-left" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            <div class="definition-text revealable hidden" data-reveal-group="1">
+              <strong>วัฒนธรรม หมายถึง:</strong> ทุกสิ่งที่เรียนรู้จากการติดต่อสื่อสารระหว่างกันของคนในสังคม อันรวมถึงภาษา ธรรมเนียม ประเพณีและสถาบันสังคม ซึ่งถ่ายทอดไปทางสังคมโดยอาศัยสัญลักษณ์ วัฒนธรรมจึงมีลักษณะเด่นและเป็นสากลสำหรับสังคมมนุษย์
+            </div>
+            <svg class="quote-icon quote-right" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: ใบงานที่ 1 ความสำคัญของวัฒนธรรม 1 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 1 — ความสำคัญของวัฒนธรรม (ข้อ 1-2)</div>
+        <div class="question-box">
+          <span class="question-badge">คำตอบ</span>
+          <span>ความสำคัญของวัฒนธรรมต่อสังคมมนุษย์</span>
+        </div>
+        <div class="list-container">
+          <div class="list-item-card revealable hidden" data-reveal-group="1">
+            <div class="list-item-number">1</div>
+            <div class="list-item-text">ช่วยสร้างระเบียบแบบแผนให้กับสังคมมนุษย์</div>
+          </div>
+          <div class="list-item-card revealable hidden" data-reveal-group="2">
+            <div class="list-item-number">2</div>
+            <div class="list-item-text">ทำให้สมาชิกในสังคมมีความสามัคคีเป็นอันหนึ่งอันเดียวกัน</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: ใบงานที่ 1 ความสำคัญของวัฒนธรรม 2 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 1 — ความสำคัญของวัฒนธรรม (ข้อ 3-5)</div>
+        <div class="question-box">
+          <span class="question-badge">คำตอบ</span>
+          <span>ความสำคัญของวัฒนธรรมต่อสังคมมนุษย์ (ต่อ)</span>
+        </div>
+        <div class="list-container">
+          <div class="list-item-card revealable hidden" data-reveal-group="1">
+            <div class="list-item-number">3</div>
+            <div class="list-item-text">นำวัฒนธรรมมาปรับใช้ในการดำเนินชีวิตอย่างเป็นสุขได้</div>
+          </div>
+          <div class="list-item-card revealable hidden" data-reveal-group="2">
+            <div class="list-item-number">4</div>
+            <div class="list-item-text">เป็นเครื่องมือช่วยแก้ปัญหาและสนองความต้องการของมนุษย์</div>
+          </div>
+          <div class="list-item-card revealable hidden" data-reveal-group="3">
+            <div class="list-item-number">5</div>
+            <div class="list-item-text">เป็นเครื่องมือแสดงให้เห็นเอกลักษณ์ของชาติ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: คั่นหมวด 2 -->
+      <div class="slide theme-dark layout-center">
+        <div class="divider-tag">หมวดที่ 2</div>
+        <div class="divider-title">ใบงานที่ 2 — ที่มาของวัฒนธรรมไทย</div>
+        <div class="divider-subtitle">ตรวจสอบและวิเคราะห์ที่มาของวัฒนธรรมไทยด้านต่าง ๆ</div>
+      </div>
+
+      <!-- Slide 7: ใบงานที่ 2 ที่มาข้อ 1-2 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 2 — ที่มาของวัฒนธรรมไทย (ข้อ 1-2)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>ทำเครื่องหมาย ✓ เลือกที่มาของวัฒนธรรมไทยที่สอดคล้องที่สุด</span>
+        </div>
+        <div class="grid-origins">
+          <!-- Item 1 -->
+          <div class="origin-card" id="origin-card-1">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>1. ทำขวัญข้าว</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option revealable correct hidden" data-reveal-group="1">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="origin-card" id="origin-card-2">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>2. บ้านเรือนไทย</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option revealable correct hidden" data-reveal-group="2">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: ใบงานที่ 2 ที่มาข้อ 3-4 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 2 — ที่มาของวัฒนธรรมไทย (ข้อ 3-4)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>ทำเครื่องหมาย ✓ เลือกที่มาของวัฒนธรรมไทยที่สอดคล้องที่สุด</span>
+        </div>
+        <div class="grid-origins">
+          <!-- Item 3 -->
+          <div class="origin-card" id="origin-card-3">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>3. ทำบุญตักบาตร</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option revealable correct hidden" data-reveal-group="1">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="origin-card" id="origin-card-4">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>4. เทคโนโลยี</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option revealable correct hidden" data-reveal-group="2">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 9: ใบงานที่ 2 ที่มาข้อ 5-6 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 2 — ที่มาของวัฒนธรรมไทย (ข้อ 5-6)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>ทำเครื่องหมาย ✓ เลือกที่มาของวัฒนธรรมไทยที่สอดคล้องที่สุด</span>
+        </div>
+        <div class="grid-origins">
+          <!-- Item 5 -->
+          <div class="origin-card" id="origin-card-5">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>5. การเคารพนับถือกษัตริย์</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option revealable correct hidden" data-reveal-group="1">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="origin-card" id="origin-card-6">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>6. ภาษาพูดภาษาเขียน</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option revealable correct hidden" data-reveal-group="2">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 10: ใบงานที่ 2 ที่มาข้อ 7-8 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 2 — ที่มาของวัฒนธรรมไทย (ข้อ 7-8)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>ทำเครื่องหมาย ✓ เลือกที่มาของวัฒนธรรมไทยที่สอดคล้องที่สุด (ตอบได้มากกว่า 1 ข้อ)</span>
+        </div>
+        <div class="grid-origins">
+          <!-- Item 7 -->
+          <div class="origin-card" id="origin-card-7">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>7. ความรู้ทางวิทยาศาสตร์</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option revealable correct hidden" data-reveal-group="1">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div class="origin-card" id="origin-card-8">
+            <div class="origin-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>8. ประเพณีบุญบั้งไฟพญานาคไฟ</span>
+            </div>
+            <div class="origin-options-grid">
+              <div class="origin-option revealable correct hidden" data-reveal-group="2">
+                <span>สภาพแวดล้อมทางภูมิศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option revealable correct hidden" data-reveal-group="2">
+                <span>คติความเชื่อและศาสนา</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>ภูมิหลังทางประวัติศาสตร์</span>
+                <div class="checkbox-circle"></div>
+              </div>
+              <div class="origin-option">
+                <span>รับเอาวัฒนธรรมอื่นมาใช้</span>
+                <div class="checkbox-circle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 11: คั่นหมวด 3 -->
+      <div class="slide theme-dark-red layout-center">
+        <div class="divider-tag">หมวดที่ 3</div>
+        <div class="divider-title">ใบงานที่ 3 — ความคล้ายคลึงและความแตกต่าง<br>ของวัฒนธรรมไทยกับอาเซียน</div>
+        <div class="divider-subtitle">วิเคราะห์ประเด็นทางวัฒนธรรมในภูมิภาคเอเชียตะวันออกเฉียงใต้</div>
+      </div>
+
+      <!-- Slide 12: ใบงานที่ 3 ที่อยู่อาศัย -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 3 — ประเด็น: ที่อยู่อาศัย</div>
+        <div class="question-box">
+          <span class="question-badge">วิเคราะห์</span>
+          <span>การเปรียบเทียบวัฒนธรรมด้านที่อยู่อาศัย</span>
+        </div>
+        <div class="comparison-grid">
+          <!-- Similar -->
+          <div class="comparison-card type-sim">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>ความคล้ายคลึง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="1">
+              เนื่องจากอยู่ในเขตร้อน วัสดุที่ใช้สร้างบ้านจึงเป็นไม้ ยกพื้นให้สูงขึ้นจากพื้นดิน หลังคามีความลาดชัน ป้องกันแดดและฝนได้ดี มีใต้ถุนบ้านใช้ทำกิจกรรมอื่น ๆ
+            </div>
+          </div>
+
+          <!-- Different -->
+          <div class="comparison-card type-diff">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              <span>ความแตกต่าง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="2">
+              รูปแบบสถาปัตยกรรมแต่ละประเทศแต่ละท้องถิ่นมีชื่อเรียกแตกต่างกันออกไป เช่น เรือนไทย เรือนพม่า เรือนปั้นหยา
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 13: ใบงานที่ 3 ภาษา -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 3 — ประเด็น: ภาษา</div>
+        <div class="question-box">
+          <span class="question-badge">วิเคราะห์</span>
+          <span>การเปรียบเทียบวัฒนธรรมด้านภาษา</span>
+        </div>
+        <div class="comparison-grid">
+          <!-- Similar -->
+          <div class="comparison-card type-sim">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>ความคล้ายคลึง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="1">
+              ภาษาพูดที่คล้ายคลึงกับไทยมีเพียงชาติเดียวคือลาว และอักษรไทย อักษรลาว อักษรพม่า อักษรเขมร มีความคล้ายคลึงกันเนื่องจากได้รับอิทธิพลมาจากอินเดีย
+            </div>
+          </div>
+
+          <!-- Different -->
+          <div class="comparison-card type-diff">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              <span>ความแตกต่าง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="2">
+              แต่ละประเทศจะมีภาษาพูดเป็นของตนเอง
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 14: ใบงานที่ 3 การแต่งกาย -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 3 — ประเด็น: การแต่งกาย</div>
+        <div class="question-box">
+          <span class="question-badge">วิเคราะห์</span>
+          <span>การเปรียบเทียบวัฒนธรรมด้านการแต่งกาย</span>
+        </div>
+        <div class="comparison-grid">
+          <!-- Similar -->
+          <div class="comparison-card type-sim">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>ความคล้ายคลึง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="1">
+              การแต่งกายไม่แตกต่างกัน ผู้ชายนิยมสวมเสื้อกับกางเกง ส่วนผู้หญิงกางเกงหรือกระโปรง
+            </div>
+          </div>
+
+          <!-- Different -->
+          <div class="comparison-card type-diff">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              <span>ความแตกต่าง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="2">
+              ชุดประจำชาติต่างมีเอกลักษณ์เฉพาะตัวที่ไม่เหมือนกัน ทำให้ดูแล้วสามารถบอกได้ทันทีว่าชุดแต่งกายนั้นเป็นของชนชาติใด
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 15: ใบงานที่ 3 ประเพณีและพิธีกรรม -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 3 — ประเด็น: ประเพณีและพิธีกรรม</div>
+        <div class="question-box">
+          <span class="question-badge">วิเคราะห์</span>
+          <span>การเปรียบเทียบวัฒนธรรมด้านประเพณีและพิธีกรรม</span>
+        </div>
+        <div class="comparison-grid">
+          <!-- Similar -->
+          <div class="comparison-card type-sim">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>ความคล้ายคลึง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="1">
+              หากเป็นประเทศที่ใกล้เคียงกับไทยก็จะมีประเพณีหลายอย่างที่ใกล้เคียงกับไทย เช่น สงกรานต์ แต่รายละเอียดจะแตกต่างกันออกไป
+            </div>
+          </div>
+
+          <!-- Different -->
+          <div class="comparison-card type-diff">
+            <div class="comp-header">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              <span>ความแตกต่าง</span>
+            </div>
+            <div class="comp-body revealable hidden" data-reveal-group="2">
+              เวียดนามและสิงคโปร์จะมีประเพณีตามแบบจีนและวัฒนธรรมแบบตะวันตกเข้ามาผสมผสาน ซึ่งชาติที่คล้ายตะวันตกมากที่สุดคือฟิลิปปินส์
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 16: คั่นหมวด 4 -->
+      <div class="slide theme-dark layout-center">
+        <div class="divider-tag">หมวดที่ 4</div>
+        <div class="divider-title">ใบงานที่ 4 — จับคู่ที่มาของวัฒนธรรมไทย</div>
+        <div class="divider-subtitle">เลือกตัวเลือก ก–ง เพื่อเติมหน้าข้อความที่มีความสัมพันธ์กัน</div>
+        <div class="options-banner">
+          <div class="option-banner-card">
+            <div class="option-letter-badge">ก</div>
+            <div class="option-banner-text">สภาพแวดล้อมทางภูมิศาสตร์</div>
+          </div>
+          <div class="option-banner-card">
+            <div class="option-letter-badge">ข</div>
+            <div class="option-banner-text">อิทธิพลจากพระพุทธศาสนา</div>
+          </div>
+          <div class="option-banner-card">
+            <div class="option-letter-badge">ค</div>
+            <div class="option-banner-text">ภูมิหลังทางประวัติศาสตร์</div>
+          </div>
+          <div class="option-banner-card">
+            <div class="option-letter-badge">ง</div>
+            <div class="option-banner-text">การรับเอาวัฒนธรรมอื่นมาปรับใช้</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 17: ใบงานที่ 4 เฉลย 1-5 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 4 — เฉลยจับคู่ (ข้อ 1-5)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>วิเคราะห์ตัวเลือก ก / ข / ค / ง</span>
+        </div>
+        <div class="matching-list">
+          <!-- Item 1 -->
+          <div class="matching-item">
+            <div class="matching-number">1</div>
+            <div class="matching-text">คนไทยส่วนใหญ่นิยมประกอบอาชีพเกษตรกรรมและผูกพันกับธรรมชาติ</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="1">ก. สภาพแวดล้อมทางภูมิศาสตร์</div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="matching-item">
+            <div class="matching-number">2</div>
+            <div class="matching-text">การทำบุญ ตักบาตร และประเพณีทางศาสนาพบได้ทั่วไปในสังคมไทย</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="2">ข. อิทธิพลจากพระพุทธศาสนา</div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="matching-item">
+            <div class="matching-number">3</div>
+            <div class="matching-text">คนไทยมีความเคารพพระมหากษัตริย์ในฐานะศูนย์รวมจิตใจของชาติ</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="3">ค. ภูมิหลังทางประวัติศาสตร์</div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="matching-item">
+            <div class="matching-number">4</div>
+            <div class="matching-text">การใช้ภาษาไทยเป็นแบบเดียวกันทั้งภาษาพูดและภาษาเขียน</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="4">ค. ภูมิหลังทางประวัติศาสตร์</div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="matching-item">
+            <div class="matching-number">5</div>
+            <div class="matching-text">ประเพณีการทำนาและพิธีขวัญข้าวเกิดจากการดำรงชีวิตของคนไทย</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="5">ก. สภาพแวดล้อมทางภูมิศาสตร์</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 18: ใบงานที่ 4 เฉลย 6-10 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 4 — เฉลยจับคู่ (ข้อ 6-10)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>วิเคราะห์ตัวเลือก ก / ข / ค / ง (ต่อ)</span>
+        </div>
+        <div class="matching-list">
+          <!-- Item 6 -->
+          <div class="matching-item">
+            <div class="matching-number">6</div>
+            <div class="matching-text">วัดเป็นศูนย์กลางของชุมชนและกิจกรรมทางสังคม</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="1">ข. อิทธิพลจากพระพุทธศาสนา</div>
+            </div>
+          </div>
+
+          <!-- Item 7 -->
+          <div class="matching-item">
+            <div class="matching-number">7</div>
+            <div class="matching-text">การผสมผสานวัฒนธรรมจากอินเดียและจีนกับวัฒนธรรมท้องถิ่น</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="2">ง. การรับเอาวัฒนธรรมอื่นมาปรับใช้</div>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div class="matching-item">
+            <div class="matching-number">8</div>
+            <div class="matching-text">การอยู่ร่วมกันอย่างเอื้อเฟื้อเผื่อแผ่ในสังคมไทย</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="3">ข. อิทธิพลจากพระพุทธศาสนา</div>
+            </div>
+          </div>
+
+          <!-- Item 9 -->
+          <div class="matching-item">
+            <div class="matching-number">9</div>
+            <div class="matching-text">การรับเอาความรู้ด้านวิทยาศาสตร์และเทคโนโลยีจากตะวันตก</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="4">ง. การรับเอาวัฒนธรรมอื่นมาปรับใช้</div>
+            </div>
+          </div>
+
+          <!-- Item 10 -->
+          <div class="matching-item">
+            <div class="matching-number">10</div>
+            <div class="matching-text">ค่านิยมและความเชื่อของคนไทยสืบทอดต่อกันมายาวนาน</div>
+            <div class="matching-badge-slot">
+              <div class="matching-badge-placeholder">รอเฉลย</div>
+              <div class="matching-badge-actual revealable hidden" data-reveal-group="5">ค. ภูมิหลังทางประวัติศาสตร์</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 19: คั่นหมวด 5 -->
+      <div class="slide theme-dark-red layout-center">
+        <div class="divider-tag">หมวดที่ 5</div>
+        <div class="divider-title">ใบงานที่ 5 — เติมคำ: ความคล้ายคลึงและความแตกต่าง<br>ในภูมิภาคอาเซียน</div>
+        <div class="divider-subtitle">วิเคราะห์ข้อมูลสภาพแวดล้อม ภาษา ศาสนา และเอกลักษณ์ของชาติ</div>
+      </div>
+
+      <!-- Slide 20: ใบงานที่ 5 เติมคำ 1-5 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 5 — เติมคำในช่องว่าง (ข้อ 1-5)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>ข้อความเติมคำตอบที่ถูกต้อง</span>
+        </div>
+        <div class="fill-list">
+          <!-- Item 1 -->
+          <div class="fill-item">
+            <div class="matching-number">1</div>
+            <div class="fill-text">
+              วัฒนธรรมของประเทศในภูมิภาคเอเชียตะวันออกเฉียงใต้มีทั้งความ 
+              <span class="blank revealable hidden" data-reveal-group="1">คล้ายคลึง</span> 
+              และความ 
+              <span class="blank revealable hidden" data-reveal-group="2">แตกต่าง</span> กัน
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="fill-item">
+            <div class="matching-number">2</div>
+            <div class="fill-text">
+              ประเทศในภูมิภาคเอเชียตะวันออกเฉียงใต้ตั้งอยู่ในเขตร้อน ทำให้มีสภาพอากาศแบบ 
+              <span class="blank revealable hidden" data-reveal-group="3">ร้อนชื้น</span>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="fill-item">
+            <div class="matching-number">3</div>
+            <div class="fill-text">
+              การรับเอาวัฒนธรรมจากอินเดียและจีนมาปรับใช้ เรียกว่าการ 
+              <span class="blank revealable hidden" data-reveal-group="4">ผสมผสาน</span> วัฒนธรรม
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="fill-item">
+            <div class="matching-number">4</div>
+            <div class="fill-text">
+              ศาสนาที่มีอิทธิพลต่อวิถีชีวิตของคนไทยมากที่สุดคือ 
+              <span class="blank revealable hidden" data-reveal-group="5">พระพุทธศาสนา</span>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="fill-item">
+            <div class="matching-number">5</div>
+            <div class="fill-text">
+              วัฒนธรรมด้านที่อยู่อาศัยของคนในภูมิภาคนี้มักยกพื้นสูงเพื่อ 
+              <span class="blank revealable hidden" data-reveal-group="6">ป้องกันน้ำท่วมและสัตว์ร้าย</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 21: ใบงานที่ 5 เติมคำ 6-10 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 5 — เติมคำในช่องว่าง (ข้อ 6-10)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย</span>
+          <span>ข้อความเติมคำตอบที่ถูกต้อง (ต่อ)</span>
+        </div>
+        <div class="fill-list">
+          <!-- Item 6 -->
+          <div class="fill-item">
+            <div class="matching-number">6</div>
+            <div class="fill-text">
+              ประเทศเมียนมา ลาว และกัมพูชา มีวัฒนธรรมแบบสังคม 
+              <span class="blank revealable hidden" data-reveal-group="1">เกษตรกรรม</span>
+            </div>
+          </div>
+
+          <!-- Item 7 -->
+          <div class="fill-item">
+            <div class="matching-number">7</div>
+            <div class="fill-text">
+              ภาษาที่ใช้ติดต่อกันได้ทั่วไปในภูมิภาคเอเชียตะวันออกเฉียงใต้ คือภาษา 
+              <span class="blank revealable hidden" data-reveal-group="2">อังกฤษ</span>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div class="fill-item">
+            <div class="matching-number">8</div>
+            <div class="fill-text">
+              ประเพณีสงกรานต์เป็นตัวอย่างของวัฒนธรรมด้าน 
+              <span class="blank revealable hidden" data-reveal-group="3">ประเพณี</span> และพิธีกรรม
+            </div>
+          </div>
+
+          <!-- Item 9 -->
+          <div class="fill-item">
+            <div class="matching-number">9</div>
+            <div class="fill-text">
+              อาหารของประเทศในภูมิภาคนี้นิยมใช้เครื่องเทศ เช่น พริก กระเทียม และ 
+              <span class="blank revealable hidden" data-reveal-group="4">ขิง</span>
+            </div>
+          </div>
+
+          <!-- Item 10 -->
+          <div class="fill-item">
+            <div class="matching-number">10</div>
+            <div class="fill-text">
+              ชุดประจำชาติของแต่ละประเทศในเอเชียตะวันออกเฉียงใต้มี 
+              <span class="blank revealable hidden" data-reveal-group="5">เอกลักษณ์</span> เฉพาะตัวแตกต่างกันไป
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 22: คั่นหมวด 6 -->
+      <div class="slide theme-dark layout-center">
+        <div class="divider-tag">หมวดที่ 6</div>
+        <div class="divider-title">ใบงานที่ 6 — อาเซียน (ถูก / ผิด)</div>
+        <div class="divider-subtitle">ประเมินวิเคราะห์ข้อเท็จจริงเกี่ยวกับอาเซียน สมาชิก และโครงสร้างความร่วมมือ</div>
+      </div>
+
+      <!-- Slide 23: ใบงานที่ 6 ถูก/ผิด 1-4 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 6 — ตรวจสอบข้อความ ถูก (✓) หรือ ผิด (✗)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย ข้อ 1-4</span>
+          <span>ทำเครื่องหมายหน้าข้อความที่กำหนด</span>
+        </div>
+        <div class="tf-list">
+          <!-- Item 1 -->
+          <div class="tf-item">
+            <div class="matching-number">1</div>
+            <div class="matching-text">อาเซียนเป็นความร่วมมือของประเทศในภูมิภาคเอเชียตะวันออกเฉียงใต้</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="1">✓</div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="tf-item">
+            <div class="matching-number">2</div>
+            <div class="matching-text">ประชาคมอาเซียนจัดตั้งขึ้นอย่างเป็นทางการในปี พ.ศ. 2558</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="2">✓</div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="tf-item">
+            <div class="matching-number">3</div>
+            <div class="matching-text">ประชาคมอาเซียนมุ่งเน้นเฉพาะด้านเศรษฐกิจเท่านั้น</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-false revealable hidden" data-reveal-group="3">✗</div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="tf-item">
+            <div class="matching-number">4</div>
+            <div class="matching-text">ประเทศไทยเป็นหนึ่งในประเทศผู้ก่อตั้งอาเซียน</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="4">✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 24: ใบงานที่ 6 ถูก/ผิด 5-8 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 6 — ตรวจสอบข้อความ ถูก (✓) หรือ ผิด (✗)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย ข้อ 5-8</span>
+          <span>ทำเครื่องหมายหน้าข้อความที่กำหนด (ต่อ)</span>
+        </div>
+        <div class="tf-list">
+          <!-- Item 5 -->
+          <div class="tf-item">
+            <div class="matching-number">5</div>
+            <div class="matching-text">อาเซียนมีประชากรรวมกันมากกว่า 600 ล้านคน</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="1">✓</div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="tf-item">
+            <div class="matching-number">6</div>
+            <div class="matching-text">อาเซียนก่อตั้งขึ้นเมื่อปี พ.ศ. 2510</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="2">✓</div>
+            </div>
+          </div>
+
+          <!-- Item 7 -->
+          <div class="tf-item">
+            <div class="matching-number">7</div>
+            <div class="matching-text">ประเทศบรูไนเข้าร่วมเป็นสมาชิกอาเซียนเป็นประเทศแรก</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-false revealable hidden" data-reveal-group="3">✗</div>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div class="tf-item">
+            <div class="matching-number">8</div>
+            <div class="matching-text">ประชาคมอาเซียนมีความร่วมมือ 3 เสาหลัก</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="4">✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 25: ใบงานที่ 6 ถูก/ผิด 9-12 -->
+      <div class="slide">
+        <div class="slide-title">ใบงานที่ 6 — ตรวจสอบข้อความ ถูก (✓) หรือ ผิด (✗)</div>
+        <div class="question-box">
+          <span class="question-badge">เฉลย ข้อ 9-12</span>
+          <span>ทำเครื่องหมายหน้าข้อความที่กำหนด (ต่อ)</span>
+        </div>
+        <div class="tf-list">
+          <!-- Item 9 -->
+          <div class="tf-item">
+            <div class="matching-number">9</div>
+            <div class="matching-text">เสาหลักด้านเศรษฐกิจส่งเสริมการเคลื่อนย้ายสินค้าและแรงงานเสรี</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="1">✓</div>
+            </div>
+          </div>
+
+          <!-- Item 10 -->
+          <div class="tf-item">
+            <div class="matching-number">10</div>
+            <div class="matching-text">กัมพูชาเป็นประเทศสมาชิกอาเซียนล่าสุด</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-false revealable hidden" data-reveal-group="2">✗</div>
+            </div>
+          </div>
+
+          <!-- Item 11 -->
+          <div class="tf-item">
+            <div class="matching-number">11</div>
+            <div class="matching-text">อาเซียนมีวัตถุประสงค์เพื่อส่งเสริมสันติภาพและความมั่นคงในภูมิภาค</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-true revealable hidden" data-reveal-group="3">✓</div>
+            </div>
+          </div>
+
+          <!-- Item 12 -->
+          <div class="tf-item">
+            <div class="matching-number">12</div>
+            <div class="matching-text">ประเทศจีนเป็นสมาชิกอาเซียน</div>
+            <div class="tf-badge-slot">
+              <div class="tf-circle-placeholder">?</div>
+              <div class="tf-circle-actual correct-false revealable hidden" data-reveal-group="4">✗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 26: ข้อควรทราบเพิ่มเติม -->
+      <div class="slide">
+        <div class="slide-title">ข้อควรทราบเพิ่มเติม (คำอธิบาย)</div>
+        <div class="question-box">
+          <span class="question-badge">ข้อมูลเพิ่มเติม</span>
+          <span>ชี้แจงคำถามข้อ 7 และข้อ 10 ของใบงานที่ 6</span>
+        </div>
+        <div class="note-grid">
+          <!-- Card 1 -->
+          <div class="card accent-navy">
+            <div class="note-card-title">ประเด็นบรูไนและผู้ก่อตั้ง (ข้อ 7)</div>
+            <div class="note-card-body">
+              สมาชิกผู้ก่อตั้งอาเซียนเมื่อปี พ.ศ. 2510 มี 5 ประเทศ คือ **ไทย อินโดนีเซีย มาเลเซีย ฟิลิปปินส์ และสิงคโปร์** 
+              <br><br>
+              ส่วน **บรูไน** เข้าร่วมเป็นสมาชิกลำดับที่ 6 ในภายหลังเมื่อปี พ.ศ. 2527 จึงไม่ใช่ประเทศผู้ก่อตั้ง และไม่ได้เข้าร่วมเป็นประเทศแรก
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card accent-red">
+            <div class="note-card-title">ประเทศสมาชิกล่าสุด (ข้อ 10)</div>
+            <div class="note-card-body">
+              ประเทศสมาชิกล่าสุดอย่างเป็นทางการคือ **ติมอร์-เลสเต** (เข้าร่วมเป็นลำดับที่ 11 ในปี พ.ศ. 2568)
+              <br><br>
+              ส่วน **กัมพูชา** เป็นประเทศสมาชิกที่รับเข้าเป็นลำดับที่ 10 เมื่อปี พ.ศ. 2542 จึงไม่ใช่ประเทศสมาชิกล่าสุดในปัจจุบัน
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 27: สรุปและจบสไลด์ -->
+      <div class="slide theme-dark layout-center">
+        <div class="divider-tag">สรุปหน่วยการเรียนรู้</div>
+        <h1 class="cover-title">วัฒนธรรมไทยและประเทศเพื่อนบ้าน</h1>
+        <div class="cover-subtitle">ขอขอบคุณสำหรับการร่วมเรียนรู้ในวันนี้นะครับ</div>
+        <div class="divider-subtitle">"การเข้าใจวัฒนธรรม ช่วยสร้างสันติภาพและความร่วมมือในระดับภูมิภาค"</div>
+      </div>
+
+      <!-- ==========================================================================
+         NAVIGATION BAR & OVERLAYS
+         ========================================================================== -->
+
+      <!-- Footer navigation overlay -->
+      <div class="footer-ui">
+        <!-- Progress display -->
+        <div class="slide-counter-wrapper">
+          <span class="slide-counter-current">1</span>
+          <span>/</span>
+          <span class="slide-counter-total">27</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-wrapper">
+          <button class="btn-control btn-nav-prev" id="btn-prev">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            ก่อนหน้า
+          </button>
+          
+          <button class="btn-control btn-reveal-action" id="btn-reveal" style="display:none;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            <span>เฉลยคำตอบ</span>
+          </button>
+
+          <button class="btn-control btn-nav-next" id="btn-next">
+            ถัดไป
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top progress bar indicator -->
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <!-- Keyboard shortcuts prompt visual helper (Hidden on mobile) -->
+      <div class="key-hints">
+        <span>เลื่อนหน้า: <span class="key-badge">←</span> <span class="key-badge">→</span></span>
+        <span>เฉลยข้อถัดไป: <span class="key-badge">Space</span> หรือ <span class="key-badge">↓</span></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     9. JAVASCRIPT CONTROLLER (WITH TOUCH GESTURE & FLUID SCALING SUPPORT)
+     ========================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // DOM Elements
+      const container = document.querySelector(".slide-container");
+      const slides = document.querySelectorAll(".slide");
+      const totalSlides = slides.length;
+
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnReveal = document.getElementById("btn-reveal");
+      
+      const txtCurrent = document.querySelector(".slide-counter-current");
+      const txtTotal = document.querySelector(".slide-counter-total");
+      const progressFill = document.getElementById("progress-fill");
+
+      let currentIdx = 0;
+
+      // Update total slides counter
+      txtTotal.textContent = totalSlides;
+
+      /* ==========================================
+         A. Responsive Slide Layout Scaling Function
+         ========================================== */
+      function adjustScale() {
+        const baseWidth = 1920;
+        const baseHeight = 1080;
+        
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        
+        // Mobile layout: below 1024px width or portrait screen
+        if (winWidth <= 1024 || (winHeight > winWidth)) {
+          container.style.transform = 'none';
+          container.style.width = '100%';
+          container.style.height = '100%';
+          container.style.left = '0';
+          container.style.top = '0';
+          return;
+        }
+        
+        // Desktop standard 16:9 layout
+        container.style.width = `${baseWidth}px`;
+        container.style.height = `${baseHeight}px`;
+        container.style.left = '50%';
+        container.style.top = '50%';
+        
+        const scaleX = winWidth / baseWidth;
+        const scaleY = winHeight / baseHeight;
+        const scale = Math.min(scaleX, scaleY);
+        
+        container.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      }
+      
+      window.addEventListener("resize", adjustScale);
+      window.addEventListener("load", adjustScale);
+      adjustScale(); // Initial trigger
+
+      /* ==========================================
+         B. Slide Navigation & Reveal Logic
+         ========================================== */
+      
+      // Update UI displays (buttons state, counters, progress bar, reveal visibility)
+      function updateUI() {
+        // Toggle slide active classes
+        slides.forEach((slide, idx) => {
+          if (idx === currentIdx) {
+            slide.classList.add("active");
+          } else {
+            slide.classList.remove("active");
+          }
+        });
+
+        // Set Slide Counters
+        txtCurrent.textContent = currentIdx + 1;
+        
+        // Update Progress Bar
+        const progressPercentage = ((currentIdx) / (totalSlides - 1)) * 100;
+        progressFill.style.width = `${progressPercentage}%`;
+
+        // Update Prev Button
+        btnPrev.disabled = currentIdx === 0;
+        
+        // Update Next Button label/disabled status
+        if (currentIdx === totalSlides - 1) {
+          btnNext.innerHTML = `จบการนำเสนอ <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+        } else {
+          btnNext.innerHTML = `ถัดไป <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>`;
+        }
+        
+        // Check if current slide has unrevealed elements
+        const activeSlide = slides[currentIdx];
+        const unrevealedItems = activeSlide.querySelectorAll(".revealable.hidden");
+
+        if (unrevealedItems.length > 0) {
+          btnReveal.style.display = "inline-flex";
+          btnReveal.querySelector("span").textContent = `แสดงเฉลยข้อถัดไป`;
+        } else {
+          btnReveal.style.display = "none";
+        }
+
+        // Adjust layout after setting slide active to prevent content flash
+        setTimeout(adjustScale, 50);
+      }
+
+      // Find the lowest sequence number in the hidden revealable items
+      function getNextRevealGroup(activeSlide) {
+        const hiddenRevealables = activeSlide.querySelectorAll(".revealable.hidden");
+        let minGroup = 999;
+        hiddenRevealables.forEach(el => {
+          const groupNum = parseInt(el.getAttribute("data-reveal-group") || "1", 10);
+          if (groupNum < minGroup) {
+            minGroup = groupNum;
+          }
+        });
+        return minGroup;
+      }
+
+      // Reveal the next group of answers on the current slide
+      function revealAnswer() {
+        const activeSlide = slides[currentIdx];
+        const hiddenRevealables = activeSlide.querySelectorAll(".revealable.hidden");
+        
+        if (hiddenRevealables.length > 0) {
+          const nextGroup = getNextRevealGroup(activeSlide);
+          
+          // Select and reveal all elements belonging to this group
+          const targetGroupEls = activeSlide.querySelectorAll(`.revealable.hidden[data-reveal-group="${nextGroup}"]`);
+          
+          targetGroupEls.forEach(el => {
+            el.classList.remove("hidden");
+            
+            // Special treatment for checkbox elements (Slide 7-10)
+            if (el.classList.contains("correct")) {
+              const parentCard = el.closest(".origin-card");
+              if (parentCard) {
+                parentCard.classList.add("revealed");
+              }
+            }
+
+            // Special treatment for blanks (Slide 20-21)
+            if (el.classList.contains("blank")) {
+              el.classList.add("revealed");
+            }
+          });
+
+          // Refresh UI to update reveal button visibility/state
+          updateUI();
+          return true; // Successfully revealed something
+        }
+        return false; // Nothing left to reveal
+      }
+
+      // Go to next slide
+      function nextSlide() {
+        if (currentIdx < totalSlides - 1) {
+          currentIdx++;
+          updateUI();
+        }
+      }
+
+      // Go to previous slide
+      function prevSlide() {
+        if (currentIdx > 0) {
+          currentIdx--;
+          updateUI();
+        }
+      }
+
+      // Smart handling of the "Next" action (Space or Click Next)
+      function handleSmartNext() {
+        // First try to reveal any hidden answers on the current slide
+        const revealedSomething = revealAnswer();
+        
+        // If nothing was hidden (everything revealed, or no Q&A on slide), go to next slide
+        if (!revealedSomething) {
+          nextSlide();
+        }
+      }
+
+      // Action Listeners
+      btnPrev.addEventListener("click", prevSlide);
+      btnNext.addEventListener("click", handleSmartNext);
+      btnReveal.addEventListener("click", revealAnswer);
+
+      /* ==========================================
+         C. Mobile Touch Gestures (Swiping)
+         ========================================== */
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      container.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      container.addEventListener("touchend", (e) => {
+        const touchEndX = e.changedTouches[0].clientX;
+        const touchEndY = e.changedTouches[0].clientY;
+
+        const diffX = touchEndX - touchStartX;
+        const diffY = touchEndY - touchStartY;
+
+        // Detect horizontal swipes (ignore vertical scrolls)
+        if (Math.abs(diffX) > Math.abs(diffY)) {
+          if (Math.abs(diffX) > 60) { // Swipe threshold
+            if (diffX > 0) {
+              prevSlide(); // Swipe Right -> Go to Previous Slide
+            } else {
+              handleSmartNext(); // Swipe Left -> Reveal Answer / Go to Next Slide
+            }
+          }
+        }
+      }, { passive: true });
+
+      /* ==========================================
+         D. Keyboard Controls
+         ========================================== */
+      document.addEventListener("keydown", (e) => {
+        switch (e.key) {
+          case "ArrowLeft":
+            prevSlide();
+            e.preventDefault();
+            break;
+          case "ArrowRight":
+            nextSlide();
+            e.preventDefault();
+            break;
+          case "ArrowDown":
+          case " ":
+            // Spacebar or ArrowDown reveals answers one by one, then moves to next slide
+            handleSmartNext();
+            e.preventDefault();
+            break;
+          case "ArrowUp":
+            prevSlide();
+            e.preventDefault();
+            break;
+        }
+      });
+
+      // Initial execution
+      updateUI();
+    });
+  </script>
+</body>
+</html>
